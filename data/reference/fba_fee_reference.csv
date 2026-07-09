@@ -1,0 +1,6 @@
+size_tier,fulfillment_fee,storage_rate_standard,storage_rate_q4
+small_standard,3.5,0.85,2.4
+large_standard_1,4.2,0.85,2.4
+large_standard_2,5.4,0.85,2.4
+large_standard_3,6.1,0.85,2.4
+large_standard_4,7.2,0.85,2.4
