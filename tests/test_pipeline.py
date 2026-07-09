@@ -60,3 +60,33 @@ def test_fact_orders_keys_resolve():
         where p.sku is null or d.date_key is null or g.state_code is null
     """).fetchone()[0]
     assert orphans == 0
+
+def test_fba_mart_only_active_skus():
+    con = _run_pipeline()
+    n = con.execute("select count(*) from mart_fba_economics m "
+                    "join dim_product p using (sku) "
+                    "where p.lifecycle != 'active'").fetchone()[0]
+    assert n == 0
+
+def test_fba_mart_savings_math():
+    con = _run_pipeline()
+    row = con.execute("""
+        select ship_cost_total, fba_total_cost, est_annual_savings
+        from mart_fba_economics order by units_total desc limit 1
+    """).fetchone()
+    ship, fba, savings = row
+    assert abs(savings - (ship - fba) / 2) < 0.01  # savings is annualized over 2y
+
+def test_fba_candidates_exist_but_are_minority():
+    con = _run_pipeline()
+    total, candidates = con.execute(
+        "select count(*), sum(case when is_fba_candidate then 1 else 0 end) "
+        "from mart_fba_economics").fetchone()
+    assert 0 < candidates < total * 0.5
+
+def test_marts_exported():
+    _run_pipeline()
+    from pathlib import Path
+    for name in ["dim_date", "dim_product", "dim_geo", "fact_orders",
+                 "mart_fba_economics"]:
+        assert Path(f"data/marts/{name}.csv").exists()
