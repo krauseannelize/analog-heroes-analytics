@@ -39,3 +39,24 @@ def test_dim_product_matches_catalog():
 def test_dim_geo_has_51_rows():
     con = _run_pipeline()
     assert con.execute("select count(*) from dim_geo").fetchone()[0] == 51
+
+def test_fact_orders_reconciles_with_staging():
+    con = _run_pipeline()
+    stg_n, stg_rev = con.execute(
+        "select count(*), round(sum(item_price - item_promo_discount), 2) "
+        "from stg_orders").fetchone()
+    fact_n, fact_rev = con.execute(
+        "select count(*), round(sum(revenue), 2) from fact_orders").fetchone()
+    assert fact_n == stg_n
+    assert fact_rev == stg_rev
+
+def test_fact_orders_keys_resolve():
+    con = _run_pipeline()
+    orphans = con.execute("""
+        select count(*) from fact_orders f
+        left join dim_product p using (sku)
+        left join dim_date d on f.date_key = d.date_key
+        left join dim_geo g on f.state_code = g.state_code
+        where p.sku is null or d.date_key is null or g.state_code is null
+    """).fetchone()[0]
+    assert orphans == 0
