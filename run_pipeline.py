@@ -15,9 +15,11 @@ def main():
     Path(f"{DB}.wal").unlink(missing_ok=True)
     con = duckdb.connect(DB)
 
-    for sql_file in sorted(Path("sql").rglob("*.sql")):
-        print(f"executing {sql_file}")
-        con.execute(sql_file.read_text())
+    # staging must run before marts (marts read the staging views)
+    for phase in ["staging", "marts"]:
+        for sql_file in sorted(Path("sql", phase).glob("*.sql")):
+            print(f"executing {sql_file}")
+            con.execute(sql_file.read_text())
 
     out = Path("data/marts")
     out.mkdir(parents=True, exist_ok=True)
