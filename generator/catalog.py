@@ -201,11 +201,16 @@ _LONG_TAIL = {
 }
 
 
+# explicit prefixes where 3-letter truncation would collide
+_PREFIX_OVERRIDES = {"sticky_notes": "stn"}
+
+
 def _build_long_tail(rng):
     rows = []
     for category, (price_rng, weight_rng, dims, slugs) in _LONG_TAIL.items():
         for slug in slugs:
-            sku = f"ah_{category[:3]}_{slug}"
+            prefix = _PREFIX_OVERRIDES.get(category, category[:3])
+            sku = f"ah_{prefix}_{slug}"
             name = slug.replace("_", " ").title()
             price = round(rng.uniform(*price_rng), 2)
             weight = rng.randint(*weight_rng)

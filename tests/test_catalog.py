@@ -57,3 +57,8 @@ def test_write_catalog(tmp_path):
     write_catalog(out, seed=42)
     rows = list(csv.DictReader(out.open()))
     assert len(rows) == len(build_catalog(seed=42))
+
+def test_all_skus_globally_unique():
+    rows = build_catalog(seed=42)
+    skus = [r["sku"] for r in rows]
+    assert len(skus) == len(set(skus))
