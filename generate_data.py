@@ -15,7 +15,7 @@ GROWTH = 1.12  # YoY, per design
 
 def _write(path, lines):
     with Path(path).open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=RAW_COLUMNS)
+        w = csv.DictWriter(f, fieldnames=RAW_COLUMNS, lineterminator="\n")
         w.writeheader()
         w.writerows(lines)
 

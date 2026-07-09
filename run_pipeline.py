@@ -28,7 +28,8 @@ def main():
         "where table_type = 'BASE TABLE'").fetchall()]
     for t in tables:
         if t.startswith(EXPORT_PREFIXES):
-            con.execute(f"copy {t} to 'data/marts/{t}.csv' (header, delimiter ',')")
+            # order by first column so exports are byte-stable across runs
+            con.execute(f"copy (select * from {t} order by 1) to 'data/marts/{t}.csv' (header, delimiter ',')")
             n = con.execute(f"select count(*) from {t}").fetchone()[0]
             print(f"exported {t}: {n} rows")
     con.close()

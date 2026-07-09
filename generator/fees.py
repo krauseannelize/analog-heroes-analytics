@@ -39,7 +39,7 @@ def write_fee_reference(path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["size_tier", "fulfillment_fee",
                     "storage_rate_standard", "storage_rate_q4"])
         for tier, fee in FULFILLMENT_FEES.items():

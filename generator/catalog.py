@@ -243,6 +243,6 @@ def write_catalog(path, seed=42):
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = build_catalog(seed)
     with path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
