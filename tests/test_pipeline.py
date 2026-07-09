@@ -21,3 +21,21 @@ def test_stg_orders_exists_and_is_clean():
             "item_price", "ship_state"} <= cols
     n = con.execute("select count(*) from stg_orders").fetchone()[0]
     assert n > 40000  # both years present
+
+def test_dim_date_covers_period():
+    con = _run_pipeline()
+    lo, hi, n = con.execute(
+        "select min(date_key), max(date_key), count(*) from dim_date").fetchone()
+    assert str(lo) == "2024-01-01" and str(hi) == "2025-12-31"
+    assert n == 731  # 2024 is a leap year
+
+def test_dim_product_matches_catalog():
+    con = _run_pipeline()
+    n = con.execute("select count(*) from dim_product").fetchone()[0]
+    import csv
+    with open("data/catalog.csv") as f:
+        assert n == len(list(csv.DictReader(f)))
+
+def test_dim_geo_has_51_rows():
+    con = _run_pipeline()
+    assert con.execute("select count(*) from dim_geo").fetchone()[0] == 51
