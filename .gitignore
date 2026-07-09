@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# DuckDB (rebuilt by the pipeline, never committed)
+*.duckdb
+*.duckdb.wal
+
+# Generated raw data (reproducible via generate_data.py; sample committed separately)
+data/raw/*
+!data/raw/sample_orders.csv
+
+# Power BI local artifacts
+*.pbix.bak
+.pbi/
