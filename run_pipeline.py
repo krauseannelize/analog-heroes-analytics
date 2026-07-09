@@ -1,0 +1,36 @@
+"""Build the DuckDB database from raw CSVs and export marts.
+
+Usage: uv run python run_pipeline.py
+"""
+from pathlib import Path
+
+import duckdb
+
+DB = "analog_heroes.duckdb"
+EXPORT_PREFIXES = ("dim_", "fact_", "mart_")
+
+
+def main():
+    Path(DB).unlink(missing_ok=True)
+    Path(f"{DB}.wal").unlink(missing_ok=True)
+    con = duckdb.connect(DB)
+
+    for sql_file in sorted(Path("sql").rglob("*.sql")):
+        print(f"executing {sql_file}")
+        con.execute(sql_file.read_text())
+
+    out = Path("data/marts")
+    out.mkdir(parents=True, exist_ok=True)
+    tables = [r[0] for r in con.execute(
+        "select table_name from information_schema.tables "
+        "where table_type = 'BASE TABLE'").fetchall()]
+    for t in tables:
+        if t.startswith(EXPORT_PREFIXES):
+            con.execute(f"copy {t} to 'data/marts/{t}.csv' (header, delimiter ',')")
+            n = con.execute(f"select count(*) from {t}").fetchone()[0]
+            print(f"exported {t}: {n} rows")
+    con.close()
+
+
+if __name__ == "__main__":
+    main()
