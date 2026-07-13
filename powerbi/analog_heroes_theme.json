@@ -1,0 +1,29 @@
+{
+    "name": "Analog Heroes",
+    "dataColors": [
+        "#15606A",
+        "#68D5CD",
+        "#C86099",
+        "#3E8E98",
+        "#A8E5E0",
+        "#8A3E68",
+        "#6C8A86",
+        "#D9D9D9"
+    ],
+    "foreground": "#15606A",
+    "background": "#FFFFFF",
+    "tableAccent": "#15606A",
+    "good": "#15606A",
+    "bad": "#C86099",
+    "neutral": "#6C8A86",
+    "textClasses": {
+        "title": {
+            "color": "#15606A",
+            "fontFace": "Segoe UI Semibold"
+        },
+        "label": {
+            "color": "#404040",
+            "fontFace": "Segoe UI"
+        }
+    }
+}
