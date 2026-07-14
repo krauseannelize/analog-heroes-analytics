@@ -3,6 +3,8 @@ select
     d::date                                          as date_key,
     extract(year from d)                             as year,
     extract(quarter from d)                          as quarter,
+    'Q' || extract(quarter from d)                   as quarter_label,
+    extract(year from d) || ' Q' || extract(quarter from d) as year_quarter,
     extract(month from d)                            as month,
     strftime(d, '%B')                                as month_name,
     extract(day from d)                              as day,
