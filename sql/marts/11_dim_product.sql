@@ -3,6 +3,25 @@ select
     sku,
     product_name,
     category,
+    case category
+        when 'journals'         then 'Journals'
+        when 'desk_accessories' then 'Desk Accessories'
+        when 'writing'          then 'Writing'
+        when 'washi_tape'       then 'Washi Tape'
+        when 'stickers'         then 'Stickers'
+        when 'stamps_ink'       then 'Stamps & Ink'
+        when 'clips_bands'      then 'Clips & Bands'
+        when 'howto_books'      then 'How-to Books'
+        when 'stencils'         then 'Stencils'
+        when 'paints'           then 'Paints'
+        when 'gift_sets'        then 'Gift Sets'
+        when 'inserts'          then 'Inserts & Refills'
+        when 'bookmarks'        then 'Bookmarks'
+        when 'folders_binders'  then 'Folders & Binders'
+        when 'sticky_notes'     then 'Sticky Notes'
+        when 'page_flags'       then 'Page Flags'
+        else category
+    end                                              as category_label,
     try_cast(price as double) as price,
     try_cast(unit_cost as double) as unit_cost,
     try_cast(weight_g as integer) as weight_g,
