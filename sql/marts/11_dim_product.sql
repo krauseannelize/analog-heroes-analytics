@@ -23,8 +23,8 @@ select
         else category
     end                                              as category_label,
     case when category in ('journals', 'inserts')
-         then 'Resolution-driven'
-         else 'Gift-driven' end                      as seasonality_group,
+         then 'Journals & Planner Inserts'
+         else 'All Other Products' end               as seasonality_group,
     try_cast(price as double) as price,
     try_cast(unit_cost as double) as unit_cost,
     try_cast(weight_g as integer) as weight_g,
